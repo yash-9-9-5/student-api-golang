@@ -1,0 +1,8 @@
+env : "dev"
+storage_path : "storage/storage.db" 
+http_server : 
+    address : "localhost:8082" 
+
+  # timeout : 10s // read_timeout and write_timeout are optional parameters for the HTTP server. If not specified, the server will use default timeouts.
+  # read_timeout : 10s //used for reading the request body and headers. If the client takes too long to send the request, the server will close the connection.
+  # write_timeout : 10s

@@ -1,0 +1,36 @@
+# Binaries for programs and plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go build command (if you name your binary 'main' or similar)
+# Often it's better to ignore all files in a /bin or /out folder
+/bin/
+/out/
+
+# Output of the go coverage tool, produced by `go test -coverprofile`
+*.out
+*.coverprofile
+coverage.txt
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Dependency directories
+# Un-comment the next line if you do NOT want to commit your vendor folder
+# vendor/
+
+# Local environment files
+.env
+
+storage
+# IDE specific files (Optional but recommended)
+.idea/
+.vscode/
+*.swp
