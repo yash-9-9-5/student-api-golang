@@ -30,6 +30,9 @@ go.work.sum
 .env
 
 storage
+/config
+
+
 # IDE specific files (Optional but recommended)
 .idea/
 .vscode/
