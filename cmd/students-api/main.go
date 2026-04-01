@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/yash-9-9-5/students-api/internal/config"
+	"github.com/yash-9-9-5/students-api/internal/http/handlers/student"
 )
 
 func main() {
@@ -31,9 +32,7 @@ func main() {
 	// setup router
 	router := http.NewServeMux() // create a new ServeMux, which is an HTTP request multiplexer that matches the URL of each incoming request against a list of registered patterns and calls the handler for the pattern that most closely matches the URL.
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) { // register a handler function for the /students endpoint, it will be called when a request is made to this endpoint
-		w.Write([]byte("welcome to students api")) // write a response to the client, in this case we are just writing a simple message, but in a real application we would probably query the database and return a list of students
-	})
+	router.HandleFunc("POST /api/students", student.New()) // register the student handler for the /students endpoint
 	// setup server
 
 	server := http.Server{
