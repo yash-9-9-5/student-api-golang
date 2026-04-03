@@ -2,9 +2,11 @@ package sqlite
 
 import (
 	"database/sql"
+	"fmt"
 
 	_ "github.com/mattn/go-sqlite3"
 	"github.com/yash-9-9-5/students-api/internal/config"
+	"github.com/yash-9-9-5/students-api/internal/types"
 )
 
 type Sqlite struct { //type that implements the Storage interface
@@ -55,4 +57,24 @@ func (s *Sqlite) CreateStudent(name string, email string, age int) (int64, error
 		return 0, err
 	}
 	return lastId, nil // Return the ID of the newly created student and nil error
+}
+
+func (s *Sqlite) GetStudentById(id int64) (types.Student, error) { // Get a student by ID from the database, this method will be used in the student handler to get a student by ID when a request is made to the /students endpoint with a query parameter for the ID
+	stmt, err := s.Db.Prepare("SELECT * FROM students WHERE id = ? LIMIT 1")
+	if err != nil {
+		return types.Student{}, err
+	}
+
+	defer stmt.Close()
+
+	var student types.Student // create a variable to hold the student data that we will get from the database, this will allow us to return the student data in the response
+	err = stmt.QueryRow(id).Scan(&student.Id, &student.Name, &student.Email, &student.Age)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return types.Student{}, fmt.Errorf("student not found with id %d", id)
+		}
+		return types.Student{}, fmt.Errorf("query error : %w", err)
+	}
+
+	return student, nil
 }

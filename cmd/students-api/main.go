@@ -30,18 +30,19 @@ func main() {
 
 	// database setup
 
-	storage, err := sqlite.New(cfg) // create a new instance of the Sqlite struct using the New function, it will open the SQLite database and create the students table if it doesn't exist, we are passing the config to the New function so that it can use the storage path from the config file to open the database	
+	storage, err := sqlite.New(cfg) // create a new instance of the Sqlite struct using the New function, it will open the SQLite database and create the students table if it doesn't exist, we are passing the config to the New function so that it can use the storage path from the config file to open the database
 	if err != nil {
 		log.Fatalf("error creating storage: %s", err.Error())
 	}
 
-	slog.Info("storage created successfully", slog.String("env",cfg.Env), slog.String("version", "1.0.0")) // log a message indicating that the storage was created successfully
-	
+	slog.Info("storage created successfully", slog.String("env", cfg.Env), slog.String("version", "1.0.0")) // log a message indicating that the storage was created successfully
 
 	// setup router
 	router := http.NewServeMux() // create a new ServeMux, which is an HTTP request multiplexer that matches the URL of each incoming request against a list of registered patterns and calls the handler for the pattern that most closely matches the URL.
 
-	router.HandleFunc("POST /api/students", student.New(storage)) // register the student handler for the /students endpoint
+	router.HandleFunc("POST /api/students", student.New(storage))         // register the student handler for the /students endpoint
+	router.HandleFunc("GET /api/students/{id}", student.GetById(storage)) // register the GetById handler for the /students/{id} endpoint, this will allow us to get a student by id when a GET request is made to this endpoint.
+
 	// setup server
 
 	server := http.Server{

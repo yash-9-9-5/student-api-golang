@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"strconv"
 
 	"log/slog"
 	"net/http"
@@ -57,4 +58,27 @@ func New(storage storage.Storage) http.HandlerFunc {
 
 	}
 
+}
+
+// GetById is a handler function to get a student by id. It is called when a GET request is made to the /api/students/{id} endpoint, for example: /api/students/1
+func GetById(storage storage.Storage) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+
+		id := r.PathValue("id")
+		slog.Info("Getting student by id", slog.String("id", id))
+
+		intId, err := strconv.ParseInt(id, 10, 64) // convert the id from string to int64, this will allow us to use the id to query the database for the student
+		if err != nil {
+			response.WriteJson(w, http.StatusBadRequest, response.GeneralError(errors.New("Invalid id"))) // write a json response with the error message and a bad request status code
+			return
+		}
+		student, err := storage.GetStudentById(intId)
+		if err != nil {
+			slog.Error("Error getting student by id", slog.String("id", id))
+			response.WriteJson(w, http.StatusInternalServerError, response.GeneralError(err))
+			return
+		}
+
+		response.WriteJson(w, http.StatusOK, student) // write a json response with the student data and an OK status code, this indicates that the student was retrieved successfully, in a real application, you would typically query the database for the student and return the student data in the response
+	}
 }
