@@ -42,7 +42,7 @@ func main() {
 
 	router.HandleFunc("POST /api/students", student.New(storage))         // register the student handler for the /students endpoint
 	router.HandleFunc("GET /api/students/{id}", student.GetById(storage)) // register the GetById handler for the /students/{id} endpoint, this will allow us to get a student by id when a GET request is made to this endpoint.
-
+	router.HandleFunc("GET /api/students", student.GetList(storage))         // register the List handler for the /students endpoint, this will allow us to list all students when a GET request is made to this endpoint.
 	// setup server
 
 	server := http.Server{

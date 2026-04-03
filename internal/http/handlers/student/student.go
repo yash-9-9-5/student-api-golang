@@ -82,3 +82,23 @@ func GetById(storage storage.Storage) http.HandlerFunc {
 		response.WriteJson(w, http.StatusOK, student) // write a json response with the student data and an OK status code, this indicates that the student was retrieved successfully, in a real application, you would typically query the database for the student and return the student data in the response
 	}
 }
+
+func GetList(storage storage.Storage) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+
+		slog.Info("Getting list of students")
+
+		// in a real application, you would typically query the database for the list of students and return the student data in the response
+		// for example, you could add a GetStudents method to the storage interface that returns a list of students, and then call that method here to get the list of students from the database and return it in the response
+
+		students, err := storage.GetStudents()
+		if err != nil {
+			slog.Error("Error getting list of students", slog.String("error", err.Error()))
+			response.WriteJson(w, http.StatusInternalServerError, response.GeneralError(err))
+			return
+		}
+
+		response.WriteJson(w, http.StatusOK, students)
+
+	}
+}

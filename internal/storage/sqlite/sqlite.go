@@ -78,3 +78,29 @@ func (s *Sqlite) GetStudentById(id int64) (types.Student, error) { // Get a stud
 
 	return student, nil
 }
+
+func (s *Sqlite) GetStudents() ([]types.Student, error) { // Get a list of all students from the database, this method will be used in the student handler to get a list of all students when a request is made to the /students endpoint without any query parameters
+	stmt , err := s.Db.Prepare("SELECT id, name, email, age FROM students") // Prepare the SQL statement for execution, this will allow us to execute the same statement multiple times with different parameters, it will also help us to prevent SQL injection attacks by using parameterized queries
+	if err != nil {
+		return nil, err
+	}
+	defer stmt.Close() // defer the closing of the statement until the function returns, this will ensure that the statement is closed properly even if there is an error executing the query
+
+	rows , err := stmt.Query() // Execute the prepared statement, this will return a set of rows that match the query, in this case it will return all students from the database
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var students []types.Student // create a slice to hold the list of students that we will get from the database, this will allow us to return the list of students in the response
+	for rows.Next() {
+		var student types.Student // create a variable to hold the student data for each row that we will get from the database, this will allow us to append each student to the list of students that we will return in the response
+		err := rows.Scan(&student.Id, &student.Name, &student.Email, &student.Age) // Scan the data from the current row into the student variable, this will allow us to get the student data from the database and store it in the student variable
+		if err != nil { 
+			return nil, err
+		}
+		students = append(students, student)
+	}
+
+	return students, nil
+}

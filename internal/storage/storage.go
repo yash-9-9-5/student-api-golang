@@ -7,6 +7,7 @@ type Storage interface {
 
 	GetStudentById(id int64) (types.Student, error) // Get a student by ID		
 	 
+	GetStudents() ([]types.Student, error) // Get a list of all students
 
 	// you can add more methods for updating and deleting students, for example:
 	// UpdateStudent(id int64, name string, email string, age int) error
